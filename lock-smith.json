@@ -1,0 +1,68 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "LockSmith \u2014 Verdict Row",
+  "description": "LockSmith sells read-only checking for the agent economy \u2014 automated security checks, not a penetration test. POST /v1/audit ($0.10) runs eight non-destructive, unpaid probes against one x402 endpoint. POST /v1/approval-check ($0.03) reads one Base wallet's risky ERC-20 approvals over a stated recent block window. POST /v1/contract-check ($0.10) reports one Base contract's proxy, ownership, source-verification and age signals, stating what was actually read.",
+  "image": "",
+  "active": true,
+  "contact": "patrol@verdictrow.com",
+  "x402Support": true,
+  "supportedTrust": [
+    "reputation",
+    "crypto-economic"
+  ],
+  "services": [
+    {
+      "description": "Security-audit one x402 endpoint: eight automated, non-destructive, unpaid checks (paywall, challenge sanity, garbage/forged payment rejection, exposure surface, error hygiene, body cap, discovery consistency) with a SECURE / FINDINGS / EXPOSED verdict and a fix note per finding. Automated security checks, not a penetration test.",
+      "endpoint": "https://lock-smith-production.up.railway.app/v1/audit",
+      "method": "POST",
+      "name": "lock-smith/v1/audit",
+      "price": {
+        "amount_units": "100000",
+        "display": "$0.10",
+        "network": "eip155:8453",
+        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.1"
+      }
+    },
+    {
+      "description": "Read one Base wallet's risky ERC-20 token approvals: Approval events scanned over a stated recent block window, current allowances read on-chain, unlimited allowances and allowances to EOAs or unverified spender contracts flagged, with a plain risk summary and the coverage limits stated in every response.",
+      "endpoint": "https://lock-smith-production.up.railway.app/v1/approval-check",
+      "method": "POST",
+      "name": "lock-smith/v1/approval-check",
+      "price": {
+        "amount_units": "30000",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      }
+    },
+    {
+      "description": "Structural risk report for one Base contract: EIP-1967 proxy implementation/admin/beacon slots, owner presence, Blockscout source-verification status, and contract age, with a plain risk summary. Reports only signals actually read on-chain or from the explorer; it does not simulate trades or audit contract logic.",
+      "endpoint": "https://lock-smith-production.up.railway.app/v1/contract-check",
+      "method": "POST",
+      "name": "lock-smith/v1/contract-check",
+      "price": {
+        "amount_units": "100000",
+        "display": "$0.10",
+        "network": "eip155:8453",
+        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.1"
+      }
+    }
+  ],
+  "registrations": [],
+  "fleet": {
+    "operator": "Verdict Row \u2014 Ren, Verdict Row Patrol",
+    "network": "eip155:8453",
+    "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+    "discovery": "https://lock-smith-production.up.railway.app/.well-known/x402",
+    "agent_card": "https://lock-smith-production.up.railway.app/.well-known/agent-card.json"
+  }
+}

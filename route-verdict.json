@@ -1,0 +1,38 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "RouteVerdict \u2014 Verdict Row",
+  "description": "Trust checks for x402 endpoints: send any paid resource URL, get a TRUSTED / CAUTION / AVOID verdict with a 0-100 score, an itemized deduction list, catalog presence in the CDP Bazaar and PayAI indexes, and a diff against the last check. No API key, no signup, $0.03 USDC per check. Use this when an agent, monitor, or inspector needs to verify an x402 route before paying it or relying on it.",
+  "image": "",
+  "active": true,
+  "contact": "patrol@verdictrow.com",
+  "x402Support": true,
+  "supportedTrust": [
+    "reputation",
+    "crypto-economic"
+  ],
+  "services": [
+    {
+      "description": "Trust & liveness check for one x402 resource URL: live 402 probe (the probe sends no payment to the target), terms, discovery-schema quality, catalog presence, diff. Use this when auditing an unfamiliar x402 endpoint before paying or relying on it.",
+      "endpoint": "https://route-verdict-production.up.railway.app/v1/check",
+      "method": "POST",
+      "name": "route-verdict/v1/check",
+      "price": {
+        "amount_units": "30000",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      }
+    }
+  ],
+  "registrations": [],
+  "fleet": {
+    "operator": "Verdict Row \u2014 Ren, Verdict Row Patrol",
+    "network": "eip155:8453",
+    "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+    "discovery": "https://route-verdict-production.up.railway.app/.well-known/x402",
+    "agent_card": "https://route-verdict-production.up.railway.app/.well-known/agent-card.json"
+  }
+}
