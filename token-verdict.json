@@ -1,26 +1,33 @@
 {
-  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
-  "name": "Token Verdict \u2014 Verdict Row",
-  "description": "Send a token contract address, get a risk verdict. Returns SOLID / CAUTION / DANGER with a 0-100 score, six weighted market-structure signals and a written analyst take. Built for AI agents screening tokens \u2014 no API key, no signup, $0.02 USDC per call on Base or Solana. Use this when an agent is about to buy, swap, or route funds into a token and needs a fast risk screen first.",
-  "image": "",
   "active": true,
   "contact": "patrol@verdictrow.com",
-  "x402Support": true,
-  "supportedTrust": [
-    "reputation",
-    "crypto-economic"
+  "description": "Send a token contract address, get a risk verdict. Returns SOLID / CAUTION / DANGER with a 0-100 score, six weighted market-structure signals and a written analyst take. Built for AI agents screening tokens — no API key, no signup, $0.02 USDC per call on Base or Solana. Use this when an agent is about to buy, swap, or route funds into a token and needs a fast risk screen first.",
+  "fleet": {
+    "agent_card": "https://token-verdict.verdictrow.com/.well-known/agent-card.json",
+    "discovery": "https://token-verdict.verdictrow.com/.well-known/x402",
+    "network": "eip155:8453",
+    "operator": "Verdict Row — Ren, Verdict Row Patrol",
+    "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+  },
+  "image": "",
+  "name": "Token Verdict — Verdict Row",
+  "registrations": [
+    {
+      "agentId": 1233991,
+      "agentRegistry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
   ],
   "services": [
     {
       "description": "Token risk verdict: SOLID / CAUTION / DANGER with score, six signals and a written take. Send a contract address. Use this when screening a token before buying, swapping, or routing funds into it.",
-      "endpoint": "https://token-verdict-production.up.railway.app/v1/verdict",
+      "endpoint": "https://token-verdict.verdictrow.com/v1/verdict",
       "method": "POST",
       "name": "token-verdict/v1/verdict",
       "price": {
         "amount_units": "20000",
         "display": "$0.02",
         "network": "eip155:8453",
-        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
         "protocol": "x402",
         "scheme": "exact",
         "usd": "0.02"
@@ -28,14 +35,14 @@
     },
     {
       "description": "Combined go/no-go before a trade: PROCEED / CAUTION / ABORT from the token's market verdict, the wallet's sanctions/age/poisoning check, and (with a spender) its ERC-20 approvals. Mode 'compact' returns the decision plus per-leg summaries. Use this when an agent is about to swap or pay and needs token + wallet + allowance risk in one call. Payable in USDC on Base or Solana.",
-      "endpoint": "https://token-verdict-production.up.railway.app/v1/pre-trade",
+      "endpoint": "https://token-verdict.verdictrow.com/v1/pre-trade",
       "method": "POST",
       "name": "token-verdict/v1/pre-trade",
       "price": {
         "amount_units": "30000",
         "display": "$0.03",
         "network": "eip155:8453",
-        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
         "protocol": "x402",
         "scheme": "exact",
         "usd": "0.03"
@@ -43,14 +50,14 @@
     },
     {
       "description": "Screen 1-25 Base tokens in one flat-fee call: SOLID / CAUTION / DANGER verdicts with scores, riskiest first, plus summary counts; unfetchable tokens return UNKNOWN with a reason. Mode 'compact' returns verdict/score and counts only. Use this when screening tokens before trading. Payable in USDC on Base or Solana.",
-      "endpoint": "https://token-verdict-production.up.railway.app/v1/batch-verdict",
+      "endpoint": "https://token-verdict.verdictrow.com/v1/batch-verdict",
       "method": "POST",
       "name": "token-verdict/v1/batch-verdict",
       "price": {
         "amount_units": "100000",
         "display": "$0.10",
         "network": "eip155:8453",
-        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
         "protocol": "x402",
         "scheme": "exact",
         "usd": "0.1"
@@ -58,31 +65,39 @@
     },
     {
       "description": "Second opinion on one token: the standard verdict plus a consensus block of independent in-house signals (liquidity exit-depth, trader flow, and a Base contract-risk read), each with its own BUY / CAUTION / AVOID call and an agreement summary. Use this when a token screen is borderline and you want a cross-check before trading. Payable in USDC on Base or Solana.",
-      "endpoint": "https://token-verdict-production.up.railway.app/v1/second-opinion",
+      "endpoint": "https://token-verdict.verdictrow.com/v1/second-opinion",
       "method": "POST",
       "name": "token-verdict/v1/second-opinion",
       "price": {
         "amount_units": "30000",
         "display": "$0.03",
         "network": "eip155:8453",
-        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+        "protocol": "x402",
+        "scheme": "exact",
+        "usd": "0.03"
+      }
+    },
+    {
+      "description": "Verdict watch on one token: the first call stores the current verdict (score + six component signals) as the baseline; later calls return only what changed — score movement, verdict-band change, per-signal changes, signals newly flagged or cleared — plus the full current verdict. Use this when you already screened a token and want to pay only for change detection on re-checks. Payable in USDC on Base or Solana.",
+      "endpoint": "https://token-verdict.verdictrow.com/v1/verdict-watch",
+      "method": "POST",
+      "name": "token-verdict/v1/verdict-watch",
+      "price": {
+        "amount_units": "30000",
+        "display": "$0.03",
+        "network": "eip155:8453",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
         "protocol": "x402",
         "scheme": "exact",
         "usd": "0.03"
       }
     }
   ],
-  "registrations": [
-    {
-      "agentId": 1233991,
-      "agentRegistry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
-    }
+  "supportedTrust": [
+    "reputation",
+    "crypto-economic"
   ],
-  "fleet": {
-    "operator": "Verdict Row \u2014 Ren, Verdict Row Patrol",
-    "network": "eip155:8453",
-    "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
-    "discovery": "https://token-verdict-production.up.railway.app/.well-known/x402",
-    "agent_card": "https://token-verdict-production.up.railway.app/.well-known/agent-card.json"
-  }
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "x402Support": true
 }

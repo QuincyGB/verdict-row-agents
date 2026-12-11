@@ -1,26 +1,33 @@
 {
-  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
-  "name": "ListSmith \u2014 Verdict Row",
-  "description": "Listing grades and repairs for x402 services. /v1/grade ($0.03) itemizes what is broken in a route's Bazaar discovery metadata \u2014 hollow schemas, failed SDK validation, over-500-char descriptions, wrong asset addresses. /v1/fix ($0.10) returns a repaired, validator-passed discovery package inferred from one real sample output. Use this when you operate an x402 route and need it discoverable, valid, and honestly described.",
-  "image": "",
   "active": true,
   "contact": "patrol@verdictrow.com",
-  "x402Support": true,
-  "supportedTrust": [
-    "reputation",
-    "crypto-economic"
+  "description": "Listing grades and repairs for x402 services. /v1/grade ($0.03) itemizes what is broken in a route's Bazaar discovery metadata — hollow schemas, failed SDK validation, over-500-char descriptions, wrong asset addresses. /v1/fix ($0.10) returns a repaired, validator-passed discovery package inferred from one real sample output. Use this when you operate an x402 route and need it discoverable, valid, and honestly described.",
+  "fleet": {
+    "agent_card": "https://list-smith.verdictrow.com/.well-known/agent-card.json",
+    "discovery": "https://list-smith.verdictrow.com/.well-known/x402",
+    "network": "eip155:8453",
+    "operator": "Verdict Row — Ren, Verdict Row Patrol",
+    "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+  },
+  "image": "",
+  "name": "ListSmith — Verdict Row",
+  "registrations": [
+    {
+      "agentId": 1233992,
+      "agentRegistry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
   ],
   "services": [
     {
-      "description": "Grade one x402 route's discovery metadata: SDK validation verdicts, schema-quality score, itemized defects with severities, and a 0-100 grade. Diagnosis only \u2014 no repaired content. Use this when you want to know what is broken before paying for the fix.",
-      "endpoint": "https://list-smith-production.up.railway.app/v1/grade",
+      "description": "Grade one x402 route's discovery metadata: SDK validation verdicts, schema-quality score, itemized defects with severities, and a 0-100 grade. Diagnosis only — no repaired content. Use this when you want to know what is broken before paying for the fix.",
+      "endpoint": "https://list-smith.verdictrow.com/v1/grade",
       "method": "POST",
       "name": "list-smith/v1/grade",
       "price": {
         "amount_units": "30000",
         "display": "$0.03",
         "network": "eip155:8453",
-        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
         "protocol": "x402",
         "scheme": "exact",
         "usd": "0.03"
@@ -28,31 +35,24 @@
     },
     {
       "description": "Repair one x402 route's discovery metadata: a Bazaar extension with a full output schema inferred from your sample, a sub-500-char description with a use-when sentence, OpenAPI and well-known snippets, and paste-in snippets. Send mode 'compact' for the repaired fields only (description, extension info, changes) in a smaller response. Ships only if it passes both x402 SDK validators. Use this when your listing is hollow, invalid, or invisible.",
-      "endpoint": "https://list-smith-production.up.railway.app/v1/fix",
+      "endpoint": "https://list-smith.verdictrow.com/v1/fix",
       "method": "POST",
       "name": "list-smith/v1/fix",
       "price": {
         "amount_units": "100000",
         "display": "$0.10",
         "network": "eip155:8453",
-        "payTo": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
+        "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
         "protocol": "x402",
         "scheme": "exact",
         "usd": "0.1"
       }
     }
   ],
-  "registrations": [
-    {
-      "agentId": 1233992,
-      "agentRegistry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
-    }
+  "supportedTrust": [
+    "reputation",
+    "crypto-economic"
   ],
-  "fleet": {
-    "operator": "Verdict Row \u2014 Ren, Verdict Row Patrol",
-    "network": "eip155:8453",
-    "pay_to": "0x4e31ec77ca099fd95cbc1c4042ca26a249a38181",
-    "discovery": "https://list-smith-production.up.railway.app/.well-known/x402",
-    "agent_card": "https://list-smith-production.up.railway.app/.well-known/agent-card.json"
-  }
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "x402Support": true
 }
